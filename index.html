@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Shri Murari Jewellers Pvt. Ltd.</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://z-cdn-media.chatglm.cn/files/e1e9010b-bf52-4547-9be6-c9c6352ede71.png?auth_key=1873308477-54edb9add5d845748163293f885a96c5-0-ea0ecb1b8453bfb0b87c0ba9a3491769">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --primary-gold-hover: #b5952f;
+            --bg-body: #F2F4F8;       
+            --bg-card: #FFFFFF;       
+            --text-main: #1A1A1A;     
+            --text-sub: #757575;      
+            --border-light: #E0E0E0;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+            --radius-xl: 20px;
+            --radius-md: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body { 
+            background-color: var(--bg-body); 
+            color: var(--text-main); 
+            font-family: 'Poppins', sans-serif;
+            padding-bottom: 80px;
+        }
+
+        /* --- Header (Dark Color Theme) --- */
+        header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2c3e50 100%);
+            padding: 15px 15px 20px 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 3px solid var(--primary-gold);
+        }
+
+        .brand-logo {
+            height: 50px; 
+            object-fit: contain;
+            margin-bottom: 5px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); 
+            max-width: 100%;
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            color: #fff; 
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+        .brand-name span {
+            color: var(--primary-gold); 
+        }
+
+        /* --- NEW: Top Bar with Small Images & Names --- */
+        .stories-wrapper {
+            background: var(--bg-card);
+            padding: 15px 0 10px 0;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .stories-scroll {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding: 0 16px;
+            padding-bottom: 5px;
+            scrollbar-width: none; 
+            -webkit-overflow-scrolling: touch; /* Smooth scroll on iOS */
+        }
+        .stories-scroll::-webkit-scrollbar { display: none; }
+
+        .story-circle {
+            flex-shrink: 0; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            width: 70px;
+            transition: transform 0.2s;
+        }
+        
+        .story-circle:active { transform: scale(0.9); }
+
+        .story-img-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            padding: 2px;
+            background: linear-gradient(45deg, var(--primary-gold), #FFD700, var(--primary-gold));
+            margin-bottom: 6px;
+        }
+
+        .story-img-box img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid var(--bg-card);
+            object-fit: cover;
+            background: #eee;
+        }
+
+        .story-label {
+            font-size: 0.65rem; 
+            color: var(--text-main);
+            font-weight: 500;
+            text-align: center;
+            width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis; 
+            max-width: 70px;
+        }
+
+        /* --- Controls Container --- */
+        .controls-container {
+            padding: 0 16px 20px 16px;
+            position: sticky;
+            top: 130px; 
+            z-index: 90;
+            background: linear-gradient(180deg, var(--bg-body) 90%, rgba(242, 244, 248, 0) 100%);
+        }
+
+        .search-bar-wrapper { position: relative; margin-bottom: 20px; }
+
+        .search-bar {
+            width: 100%;
+            padding: 16px 20px 16px 50px;
+            border: none;
+            border-radius: var(--radius-xl);
+            background: var(--bg-card);
+            box-shadow: var(--shadow-sm);
+            font-size: 1rem;
+            color: var(--text-main);
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-bar:focus { box-shadow: 0 0 0 2px var(--primary-gold); }
+
+        .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-sub);
+        }
+
+        .categories {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+            scrollbar-width: none;
+        }
+        .categories::-webkit-scrollbar { display: none; }
+
+        .cat-chip {
+            background: var(--bg-card);
+            color: var(--text-sub);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            white-space: nowrap;
+            border: 1px solid var(--border-light);
+            transition: 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .cat-chip.active {
+            background: var(--primary-gold);
+            color: white;
+            border-color: var(--primary-gold);
+            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+            transform: translateY(-1px);
+        }
+
+        /* --- Product Grid --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 16px;
+        }
+        @media (min-width: 768px) { .product-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; } }
+
+        .product-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .product-card:active { transform: scale(0.98); }
+        .product-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+
+        .card-img-container {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #f0f0f0;
+            position: relative;
+            overflow: hidden;
+        }
+        .card-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .product-card:hover .card-img-container img { transform: scale(1.05); }
+
+        .card-details { padding: 14px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        
+        .card-title { 
+            font-size: 0.95rem; 
+            font-weight: 600; 
+            color: var(--text-main); 
+            margin-bottom: 4px; 
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-meta { font-size: 0.8rem; color: var(--text-sub); margin-bottom: 2px; display: flex; align-items: center; gap: 5px; }
+
+        .card-code { 
+            font-size: 0.75rem; 
+            color: var(--primary-gold); 
+            font-weight: 600; 
+            margin-top: 8px;
+            background: rgba(212, 175, 55, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            align-self: flex-start;
+        }
+
+        .btn-whatsapp {
+            margin-top: 12px;
+            background: #25D366;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 4px 6px rgba(37, 211, 102, 0.2);
+            transition: 0.3s;
+        }
+        .btn-whatsapp:active { transform: scale(0.96); }
+
+        /* --- Modal --- */
+        .modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.95); 
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s;
+        }
+        .modal.active { opacity: 1; pointer-events: auto; }
+        .modal-content { max-width: 90%; max-height: 85vh; border-radius: var(--radius-md); box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+        .close-modal { position: absolute; top: 20px; right: 20px; background: rgba(0,0,0,0.5); color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; cursor: pointer; }
+
+        .loading { text-align: center; padding: 60px 20px; color: var(--text-sub); font-size: 0.9rem; }
+
+        @media (max-width: 350px) { .brand-name { font-size: 1rem; } }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <img src="https://z-cdn-media.chatglm.cn/files/e1e9010b-bf52-4547-9be6-c9c6352ede71.png?auth_key=1873308477-54edb9add5d845748163293f885a96c5-0-ea0ecb1b8453bfb0b87c0ba9a3491769" 
+             alt="Shri Murari Jewellers Logo" 
+             class="brand-logo"
+             onerror="this.style.display='none'">
+        
+        <div class="brand-name">
+            Shri Murari Jewellers<br>
+            <span>Pvt. Ltd.</span>
+        </div>
+    </header>
+
+    <!-- Top Bar -->
+    <div class="stories-wrapper" id="storiesWrapper">
+        <div class="stories-scroll" id="storiesContent">
+            <!-- Content injected via JS -->
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-container">
+        <div class="search-bar-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" class="search-bar" placeholder="Search rings, bangles, codes..." oninput="filterProducts()">
+        </div>
+        
+        <div class="categories" id="categoryFilters">
+            <div class="cat-chip active" onclick="setCategory('All')">All</div>
+        </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="container">
+        <div class="product-grid" id="product-grid">
+            <div class="loading" style="grid-column: 1/-1">Loading collection...</div>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal">
+        <div class="close-modal" onclick="closeModal()">&times;</div>
+        <img class="modal-content" id="modalImg">
+    </div>
+
+    <!-- SCRIPTS -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+        import { getFirestore, collection, getDocs, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCC1wa93HllW3wESC1IidhFfMH5qplweyw",
+            authDomain: "catalogueshop-3bdff.firebaseapp.com",
+            projectId: "catalogueshop-3bdff",
+            storageBucket: "catalogueshop-3bdff.firebasestorage.app",
+            messagingSenderId: "609046199956",
+            appId: "1:609046199956:web:75986f2c644770a66c3e81",
+            measurementId: "G-W1JCTN81KV"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        let products = [];
+        let categories = []; 
+        let activeCategory = 'All';
+
+        const productGrid = document.getElementById('product-grid');
+        const catFilters = document.getElementById('categoryFilters');
+        const searchInput = document.getElementById('searchInput');
+        const storiesContent = document.getElementById('storiesContent');
+
+        async function init() {
+            // 1. Load Categories
+            const catQuery = query(collection(db, "categories"), orderBy("name", "asc"));
+            const catSnapshot = await getDocs(catQuery);
+            
+            categories = [];
+            catSnapshot.forEach(doc => { categories.push(doc.data().name); });
+            if(categories.length === 0) categories = ['Mens', 'Ladies', 'Rings', 'Bangles', 'Bridal'];
+
+            // 2. Load Products
+            const prodQuery = query(collection(db, "products"), orderBy("timestamp", "desc"));
+            onSnapshot(prodQuery, (snapshot) => {
+                products = [];
+                snapshot.forEach((doc) => {
+                    const p = doc.data();
+                    products.push({ id: doc.id, ...p });
+                    if(p.category && !categories.includes(p.category)) categories.push(p.category);
+                });
+                renderFilters();
+                renderStories(); 
+                renderGrid();
+            });
+        }
+
+        function renderStories() {
+            const stories = products.slice(0, 10);
+            
+            let html = '';
+            stories.forEach(p => {
+                html += `
+                    <div class="story-circle" onclick="window.viewImage('${p.image}')">
+                        <div class="story-img-box">
+                            <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/100x100/eee/999?text=?';">
+                        </div>
+                        <div class="story-label">${p.name}</div>
+                    </div>
+                `;
+            });
+            storiesContent.innerHTML = html;
+        }
+
+        function renderFilters() {
+            let html = `<div class="cat-chip ${activeCategory === 'All' ? 'active' : ''}" onclick="setCategory('All')">All</div>`;
+            categories.forEach(cat => {
+                html += `<div class="cat-chip ${activeCategory === cat ? 'active' : ''}" onclick="setCategory('${cat}')">${cat}</div>`;
+            });
+            catFilters.innerHTML = html;
+        }
+
+        function renderGrid() {
+            const query = searchInput.value.toLowerCase();
+            const filtered = products.filter(p => {
+                const matchesCat = activeCategory === 'All' || p.category === activeCategory;
+                const matchesSearch = p.name.toLowerCase().includes(query) || p.code.toLowerCase().includes(query);
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                productGrid.innerHTML = `<div class="loading" style="grid-column:1/-1">No items found.</div>`;
+                return;
+            }
+
+            productGrid.innerHTML = filtered.map(p => `
+                <div class="product-card">
+                    <div class="card-img-container" onclick="window.viewImage('${p.image}')">
+                        <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x600/f2f4f8/999999?text=No+Image';">
+                    </div>
+                    <div class="card-details">
+                        <div>
+                            <div class="card-title">${p.name}</div>
+                            <div class="card-meta">
+                                <span>${p.category || 'General'}</span>
+                                <span>•</span>
+                                <span>${p.weight}</span>
+                            </div>
+                            <div class="card-code">${p.code}</div>
+                        </div>
+                        <!-- CORRECTED WHATSAPP NUMBER: 8344444237 -->
+                        <a href="https://wa.me/918344444237?text=Hi, I am interested in ${p.name} (Code: ${p.code}) from Shri Murari Jewellers." target="_blank" class="btn-whatsapp" onclick="event.stopPropagation()">
+                            <span>💬</span> Enquire
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.setCategory = (cat) => { activeCategory = cat; renderFilters(); renderGrid(); };
+        window.filterProducts = () => { renderGrid(); };
+        window.viewImage = (src) => {
+            const modal = document.getElementById('imageModal');
+            const img = document.getElementById('modalImg');
+            img.src = src;
+            img.onerror = function() { this.src = 'https://placehold.co/800x800/f2f4f8/999999?text=Image+Error'; };
+            modal.classList.add('active');
+        };
+        window.closeModal = () => { document.getElementById('imageModal').classList.remove('active'); };
+
+        init();
+    </script>
+</body>
+</html>
